@@ -124,6 +124,33 @@ fzf() {
     printf "\t${green}[OK] FZF key bindings and completions added successfully${reset} 🚀\n"
 }
 
+atuin() {
+    if ! sudo -v; then
+        printf "✖ - Requires superuser permissions";
+    fi
+    distro=$(hostnamectl --json=short | jq ."OperatingSystemPrettyName" | tr 'A-Z' 'a-z' | tr -d '"' | awk '{print $1}')
+    printf "\t➜ Installing Atuin in ${distro}..."
+    
+    case "$distro" in
+        arch)
+            if ! sudo pacman -Syu --noconfirm --needed atuin &> /dev/null; then
+                printf "✖\n"
+            fi
+
+            printf "✔\n"
+            ;;
+        ubuntu)
+            if ! curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh; then
+                printf "✖\n"
+                exit 1
+            fi
+            printf "✔\n"
+            ;;
+        *)
+            printf "\t✖ Subcommand not found.\n"
+            ;;
+    esac
+}
 
 install_basic_packages() {
     sudo apt update
@@ -145,4 +172,5 @@ install_basic_packages() {
     setup_zsh
     eza
     fzf
+    atuin
 }

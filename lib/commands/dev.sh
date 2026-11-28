@@ -12,7 +12,7 @@ dev() {
             dev_stage "$@"
             ;;
         *)
-            echo "Command not found"
+            printf "Command not found\n"
             ;;
     esac
 }
