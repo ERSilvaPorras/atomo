@@ -5,9 +5,9 @@ set -eu
 server() {
     REPO_BACKUP_URL="git@github.com:ERSilvaPorras/server-setup.git"
     INSTALL_DIR="$HOME/Documents/git/server-setup"
-    ZSHRC_FILE_PATH="$INSTALL_DIR/config/.zshrc"
-    APT_MARK_FILE_PATH="$INSTALL_DIR/config/apt-mark.txt"
-    IMAGES_DOCKER_FILE_PATH="$INSTALL_DIR/config/images-docker.txt"
+    ZSHRC_FILE_PATH="$INSTALL_DIR/server/configs/.zshrc"
+    APT_MARK_FILE_PATH="$INSTALL_DIR/server/packages/apt-mark.txt"
+    IMAGES_DOCKER_FILE_PATH="$INSTALL_DIR/server/docker/images.txt"
     COMMAND="${1:-}"
     shift
 
