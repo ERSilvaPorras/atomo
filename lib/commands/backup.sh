@@ -11,6 +11,10 @@ backup() {
             . "$SCRIPT_DIR/../lib/commands/backup/tmx.sh"
             backup_tmx "$@"
             ;;
+        images)
+            . "$SCRIPT_DIR/../lib/commands/backup/images.sh"
+            backup_images "$@"
+            ;;    
         *)
             echo "Subcommand not found"
             ;;
